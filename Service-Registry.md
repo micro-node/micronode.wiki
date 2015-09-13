@@ -12,4 +12,4 @@ The Service Registry is a place where you can register your services. Micronode 
 
 This will create a Registry Service at the remote machine if it doesnt find one.
 
-If you would like to start one yourself you could easily do that using our cli with the command `micronode registry start`
+If you would like to start one manually yourself, you could easily do that using our cli with the command `micronode registry start`
