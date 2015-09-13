@@ -4,7 +4,7 @@ Micronode is a Microservice system that is automatically managed and supervised.
 
 Micronode deals the following concepts:
 
-- [Microservice]
-- [Service Launcher]
-- [Service Locator]
-- [Supervisor]
+- [[Microservice]]
+- [[Service Launcher]]
+- [[Service Locator]]
+- [[Supervisor]]
