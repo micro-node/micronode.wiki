@@ -58,6 +58,7 @@ Well we decided to put all [[configuration|Configuration Format]] data related t
     {
       "name": "service1",
       "version": "1.0.0",
+      "main": "index.js",
       "micronode": {
         "registry": "www.micronode.com/registry" // this is the public registry provided by us
       }
@@ -83,12 +84,13 @@ This kind of configuration enables a more complex scenarios. To access those nam
 At Micronode we take security seriously as such if provided with a set of ssl keys we will automatically encrypt all communication between the services. 
 
     {
-      "name": "service1",
-      "version": "1.0.0",
       "micronode": {
         "key": "private-key.pem",
         "cert": "public-cert.pem"
       }
     }  
+
+
+Services are launched automatically by the Micronode system as soon as they are required. If you need to manually launch one just use the cli command 'micronode .' in the project folder. This will automatically choose the right launcher for the job, launch the service and register it. 
 
 We wrote a Service Launcher for Node.js Microservices. Feel free to dig into the code to see how such a Launcher might look like.
