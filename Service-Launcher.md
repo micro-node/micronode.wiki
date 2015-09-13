@@ -26,8 +26,10 @@ The important thing to note here is that this Code could be run and tested local
     let service1 = require('registry/service1'); // this require is different as it load a remote microservice
     let service2 = require('registry/service2'); // the Service Locator finds registered remote services
 
-    μnode.emit('some_event', {some: 'data'}); // services can emit events to the system
+    μnode.emit('some_event', {some: 'data'}); // services can emit events to the whole system
     μnode.on('interesting_event', function(data){...}); // services can subscribe to interesting events
+
+    service1.emit('hello', {some: 'data'}); // you can also emit events directly to a specific service 
 
     module.exports = {
       
