@@ -20,6 +20,7 @@ It's important to notice that all the Micronode internal services follow exactly
 To be fully Manageable, a Microservice should also expose lifecycle methods like: 
 - start
 - stop
+- fork
 - connect
 - disconnect
 
