@@ -91,6 +91,6 @@ At Micronode we take security seriously as such if provided with a set of ssl ke
     }  
 
 
-Services are launched automatically by the Micronode system as soon as they are required. If you need to manually launch one just use the cli command 'micronode .' in the project folder. This will automatically choose the right launcher for the job, launch the service and register it. 
+Services are launched automatically by the Micronode system as soon as they are required. If you need to manually launch one just use the cli command `micronode .` in the project folder. This will automatically choose the right launcher for the job, launch the service and register it. 
 
-We wrote a Service Launcher for Node.js Microservices. Feel free to dig into the code to see how such a Launcher might look like.
+Feel free to dig into the code to see how such a Launcher might look like.
