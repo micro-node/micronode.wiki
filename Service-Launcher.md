@@ -1,0 +1,69 @@
+# Service Launcher
+
+The Service Launcher is one of the most important concepts in Micronode. The Service Launcher has only one mission: launch a Microservice that follows the principles defined in [[Microservice]].
+
+It works as follow:
+
+Code -(goes in)-> Service Launcher -(goes out)-> Fully manageable and supervisable Micronode Microservice.
+
+How Code get's transformed to a Microservice is really a design choice of the developer of the Service Launcher. We believes that the best Service Launcher are those who hides as much internals details as possible. Code launched by the Launcher should look idiomatic to the Language it's written on and only defines the set of functionality without worrying much about the communication layer of the Microservices.
+
+In Node.js words a Service launched by the Service launcher could look like this:
+
+    module.exports: {
+    
+      method1: function(arg, cb){
+        
+      },
+      method2: function(arg, cb){
+        
+      }
+    }
+
+The important thing to note here is that this Code could be run and tested locally without any Micronode intervention. But not all services are this simple. Some Services need access to others and emits and reacts to events. For this purpose we created a the NPM Package `micronode`. For example:
+
+    let μnode = require('micronode'); // import the micronode system and monkey patch require
+    let service1 = require('registry/service1'); // this require is different as it load a remote microservice
+    let service2 = require('registry/service2'); // the Service Locator finds registered remote services
+
+    μnode.emit('some_event', {some: 'data'}); // services can emit events to the system
+    μnode.on('interesting_event', function(data){...}); // services can subscribe to interesting events
+
+    module.exports = {
+      
+      getD1D2: function(callback){
+             
+        service1.method(function(err, d1){
+          
+          if(err) return callback(err); 
+          
+          service2.method(function(err, d2){
+            
+            if(err) return callback(err);
+
+            callback(null, {d1 ,d2});
+          })
+        })
+      }
+    }
+
+As you can see this takes dealing with Microservices to whole new level of simplicity. It's almost intuitive to use and write microservices. We believe that with this kind of approach we will make writing microservices and sharing them with others a child's play. To be able to finds remote Services the Micronode System uses the [[Service Locator]] to communicate with another important piece of the System: the [[Service Registry]].
+
+Am important question at this stage might be: But how on earth does the [[Service Locator]] finds the [[Service Registry]] as it probably is located on a remote machine?
+
+Well we decided to put all [[configuration|Configuration Format]] data related to Micronode in the `package.json` file under the property `micronode` like this:
+
+    {
+      "name": "service1",
+      "version": "1.0.0",
+      "micronode": {
+        "key": "private-key.pem",
+        "cert": "public-cert.pem",
+        "registry": "www.micronode.com/registry" // this is the public registry provided by us
+      }
+    }
+   
+At Micronode we take security seriously as such if provided with a set of ssl keys we will automatically encrypt all communication between the services. 
+  
+
+We wrote a Service Launcher for Node.js Microservices. Feel free to dig into the code to see how such a Launcher might look like.
