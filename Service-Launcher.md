@@ -51,7 +51,7 @@ The important thing to note here is that this Code could be run and tested local
 
 As you can see this takes dealing with Microservices to whole new level of simplicity. It's almost intuitive to use and write microservices. We believe that with this kind of approach we will make writing microservices and sharing them with others a child's play. To be able to finds remote Services the Micronode System uses the [[Service Locator]] to communicate with another important piece of the System: the [[Service Registry]].
 
-Am important question at this stage might be: But how on earth does the [[Service Locator]] finds the [[Service Registry]] as it probably is located on a remote machine?
+Am important question at this stage might be: But how does Services get registered into the [[Service Registry]]?
 
 Well we decided to put all [[configuration|Configuration Format]] data related to Micronode in the `package.json` file under the property `micronode` like this:
 
@@ -59,13 +59,36 @@ Well we decided to put all [[configuration|Configuration Format]] data related t
       "name": "service1",
       "version": "1.0.0",
       "micronode": {
-        "key": "private-key.pem",
-        "cert": "public-cert.pem",
         "registry": "www.micronode.com/registry" // this is the public registry provided by us
       }
     }
-   
-At Micronode we take security seriously as such if provided with a set of ssl keys we will automatically encrypt all communication between the services. 
+
+The same registry address is used to register and find this Services.
+If you need more fine grained control over where services are registered just extend the registry property with more namespaces like this:
+
+    {
+      "micronode": {
+        "registry": {
+           "default": URL, // this where this service will go
+           "one": URL, // these are used by the service locator to find other services
+           "tow ": URL // another namespace
+        }
+      }
+    }
+
+This kind of configuration enables a more complex scenarios. To access those namespaces just
+
+    let service1 = require('one/service'); // this loads a service from the namespace one
   
+At Micronode we take security seriously as such if provided with a set of ssl keys we will automatically encrypt all communication between the services. 
+
+    {
+      "name": "service1",
+      "version": "1.0.0",
+      "micronode": {
+        "key": "private-key.pem",
+        "cert": "public-cert.pem"
+      }
+    }  
 
 We wrote a Service Launcher for Node.js Microservices. Feel free to dig into the code to see how such a Launcher might look like.
