@@ -1,6 +1,6 @@
 # Microservice
 
-There are lots of writings and definitions put there about what should a Microservice be, what boundaries it should have and how it should be wired to other Microservices. Micronodes tries to take a more optionable view on the subject. We will just provide you with some guidelines to take you up and running in no time. You are free to model this system to you likings.
+There are lots of writings and definitions out there about what should a Microservice be, what boundaries it should have and how it should be wired to other Microservices. Micronode tries to take a more optionable view on the subject. We just provide you with some guidelines to take you up and running in no time. You are free to model this system to you likings.
 
 The simplest Microservice is some set of functionality remotely accessible with an api through some communication protocol.
 
