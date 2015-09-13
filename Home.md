@@ -7,4 +7,5 @@ Micronode deals the following concepts:
 - [[Microservice]]
 - [[Service Launcher]]
 - [[Service Locator]]
+- [[Service Registry]]
 - [[Supervisor]]
