@@ -12,11 +12,11 @@ To be full compatible with the Micronode system, the calls to the service should
 - arguments: a list of arguments needed for the call
 - context: some context information you want to pass along like session data
 
-**Thought:** Check this standard [JSON-RPC](https://en.wikipedia.org/wiki/JSON-RPC). It could be better
+**Thoughts:** Check this standard [JSON-RPC](https://en.wikipedia.org/wiki/JSON-RPC). It could be better
 
 We chose JSON as messaging/communication format as it is extensible enough for any use case.
 
-**Thought:** Check [JSON-Schema](http://json-schema.org/) and [MessagePack](http://msgpack.org/index.html)
+**Thoughts:** Check [JSON-Schema](http://json-schema.org/) and [MessagePack](http://msgpack.org/index.html)
 
 Some more advanced Microservices need to emit and react to events in the system. These events should be passed in and out through pub/sub ØMQ sockets. 
 
