@@ -4,14 +4,19 @@ There are lots of writings and definitions out there about what should a Microse
 
 The simplest Microservice is some set of functionality remotely accessible with an api through some communication protocol.
 
-Micronode relies heavily on [ØMQ](http://zeromq.org/) as a communication layer. As such Microservice should expose their functionality through use a [[ØMQ asynchronous reply socket]].
+Micronode relies heavily on [ØMQ](http://zeromq.org/) as a communication layer. As such Microservice should expose their functionality through the use a [[ØMQ asynchronous reply socket]].
 
-To be full compatible with the Micronode system the calls to the service should follow this unified RPC style manner that has this form [ method, arguments, context ]:
+To be full compatible with the Micronode system, the calls to the service should follow this unified RPC style manner that has this form [ method, arguments, context ]:
 
 - method: the name of the method you want to call remotely
 - arguments: a list of arguments needed for the call
 - context: some context information you want to pass along like session data
 
+**Thought:** Check this standard [JSON-RPC](https://en.wikipedia.org/wiki/JSON-RPC). It could be better
+
+We chose JSON as messaging/communication format as it is extensible enough for any use case.
+
+**Thought:** Check [JSON-Schema](http://json-schema.org/) and [MessagePack](http://msgpack.org/index.html)
 
 Some more advanced Microservices need to emit and react to events in the system. These events should be passed in and out through pub/sub ØMQ sockets. 
 
