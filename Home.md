@@ -12,5 +12,5 @@ Micronode deals with the following concepts:
 
 
 You can find the detailed Specs for the components here:
-- [[Microservice]]
+- [[Microservice Specs]]
 
