@@ -9,3 +9,8 @@ Micronode deals with the following concepts:
 - [[Service Locator]]
 - [[Service Registry]]
 - [[Supervisor]]
+
+
+You can find the detailed Specs for the components here:
+- [[Microservice]]
+
