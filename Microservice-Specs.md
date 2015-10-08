@@ -5,4 +5,3 @@ In Micronode we defined the following specs:
 - The AMPQ Queue should have the name "micronode-messages"
 - All Notification messages are json messages
 - All RPC calls to the Service are json messages that adheres to the json-rpc 2.0 spec
-- 
